@@ -18,20 +18,24 @@
 
 ## 原始碼與版本
 
-完整可執行網站原始碼與資產收錄於 `kiku-ledger-v1.0.0-source.zip`。Git bundle 備份收錄初始 Git commit 與版本標籤。每次正式版本請更新 `VERSION`、`CHANGELOG.md` 與來源 ZIP，並建立對應 Git tag。
+完整網站原始碼與資產收錄於版本備份檔 `kiku-ledger-v1.0.0-source.zip`，另有 Git bundle 保存初始 Git commit 和 v1.0.0 標籤。
 
 目前版本：**v1.0.0**
 
-## GitHub Pages 部署
+## GitHub Pages 首次部署
 
-本儲存庫使用 GitHub Actions 部署 Pages。工作流程會將版本 ZIP 解壓到 `_site` 再發布。推送至 `main` 或手動執行 workflow 即會觸發部署。
+1. 將 `kiku-ledger-v1.0.0-source.zip` 上傳至此 Repository 的根目錄（與本 README 同一層）。
+2. 到 **Settings → Pages → Build and deployment → Source**，選擇 **GitHub Actions**。
+3. 每次更新根目錄的來源 ZIP 並推送至 `main`，或手動執行 Deploy Kiku Ledger to GitHub Pages workflow，即會重新部署。
 
-部署網址（Pages 啟用後）：
+工作流程會從來源 ZIP 解出網站檔案，只發布 HTML、CSS、JavaScript、PWA manifest、Service Worker 與圖示，不會公開帳本資料。
+
+部署網址：
 https://acj7537.github.io/kiku-ledger/
 
 ## 本機預覽
 
-下載並解壓 `kiku-ledger-v1.0.0-source.zip`，在該資料夾執行：
+下載並解壓來源 ZIP，在該資料夾執行：
 
 ```bash
 python -m http.server 8080
